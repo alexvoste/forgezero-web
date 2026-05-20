@@ -1,0 +1,551 @@
+{{ define "docs" }}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>{{ .Title }} — ForgeZero</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg-dark: #050a08;
+      --bg-elevated: #0b130f;
+      --surface-glass: rgba(10, 20, 15, 0.68);
+      --card-border: rgba(34, 197, 94, 0.12);
+      --card-border-glow: rgba(34, 197, 94, 0.25);
+      --accent: #22c55e;
+      --accent-soft: #2b8c4a;
+      --accent-glow: rgba(34, 197, 94, 0.2);
+      --text-primary: #eaf5ed;
+      --text-muted: #94a3b8;
+      --text-soft: #b9c7d4;
+      --code-bg: #07120c;
+      --radius-lg: 24px;
+      --radius-md: 18px;
+      --radius-sm: 12px;
+      --transition: all 0.2s cubic-bezier(0.2, 0, 0, 1);
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 2rem;
+    }
+
+    body {
+      background: radial-gradient(circle at 15% 30%, #091510, #030705);
+      color: var(--text-muted);
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, sans-serif;
+      line-height: 1.5;
+      font-weight: 400;
+      min-height: 100vh;
+      padding: 24px 0;
+    }
+
+    /* custom scroll */
+    ::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0a130e;
+      border-radius: 10px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--accent);
+      border-radius: 10px;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+      transition: var(--transition);
+    }
+
+    /* layout grid — modern spacing */
+    .docs-wrapper {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: grid;
+      grid-template-columns: 300px minmax(0, 1fr);
+      gap: 28px;
+      align-items: start;
+    }
+
+    /* SIDEBAR — glass + sticky */
+    .doc-sidebar {
+      position: sticky;
+      top: 24px;
+      background: var(--surface-glass);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem 1.2rem;
+      transition: var(--transition);
+      box-shadow: 0 12px 28px -8px rgba(0, 0, 0, 0.4);
+    }
+
+    .doc-sidebar:hover {
+      border-color: var(--card-border-glow);
+      box-shadow: 0 20px 32px -12px rgba(34, 197, 94, 0.08);
+    }
+
+    .brand {
+      font-weight: 800;
+      font-size: 1.4rem;
+      background: linear-gradient(135deg, #e3ffe6, #9bffb0);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      letter-spacing: -0.3px;
+      margin-bottom: 1rem;
+    }
+
+    .gh-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(34, 197, 94, 0.08);
+      padding: 0.6rem 1rem;
+      border-radius: 40px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: #ccf7da;
+      width: fit-content;
+      transition: var(--transition);
+      border: 1px solid transparent;
+      margin: 0.75rem 0 1rem 0;
+    }
+
+    .gh-link:hover {
+      background: rgba(34, 197, 94, 0.2);
+      border-color: rgba(34, 197, 94, 0.4);
+      color: white;
+      transform: translateY(-1px);
+    }
+
+    .install-block {
+      background: rgba(0, 0, 0, 0.4);
+      border-radius: var(--radius-sm);
+      padding: 0.9rem;
+      margin: 1rem 0 1.2rem 0;
+      border-left: 3px solid var(--accent);
+    }
+
+    .install-block strong {
+      color: var(--accent);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .install-code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      background: #030c07;
+      padding: 6px 10px;
+      border-radius: 10px;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+      color: #b1f7c4;
+      margin: 8px 0;
+      border: 1px solid #183c24;
+    }
+
+    /* nav list */
+    .doc-nav {
+      margin: 1.4rem 0 1rem;
+    }
+    .doc-nav a {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 0.6rem 0.75rem;
+      border-radius: var(--radius-sm);
+      font-weight: 450;
+      color: var(--text-soft);
+      margin: 6px 0;
+      border: 1px solid transparent;
+      transition: all 0.18s ease;
+    }
+    .doc-nav a:before {
+      content: "▹";
+      color: var(--accent);
+      font-size: 0.7rem;
+      opacity: 0.6;
+      transition: opacity 0.2s;
+    }
+    .doc-nav a:hover {
+      background: rgba(34, 197, 94, 0.08);
+      border-color: rgba(34, 197, 94, 0.2);
+      color: white;
+      transform: translateX(4px);
+    }
+    .doc-nav a:hover:before {
+      opacity: 1;
+    }
+
+    .divider {
+      margin: 1.2rem 0;
+      border: none;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(34,197,94,0.2), transparent);
+    }
+
+    .toc-section {
+      margin: 0.8rem 0 1rem;
+    }
+    .toc-title {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+    .toc-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .toc-list a {
+      padding: 0.3rem 0;
+      padding-left: calc((var(--level, 1) - 1) * 12px);
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      border-left: 2px solid transparent;
+      transition: all 0.1s;
+      display: block;
+    }
+    .toc-list a:hover {
+      color: var(--accent);
+      border-left-color: var(--accent);
+      padding-left: calc((var(--level, 1) - 1) * 12px + 2px);
+    }
+    .toc-list a.active-toc {
+      color: #bbf7d0;
+      border-left-color: var(--accent);
+      font-weight: 500;
+    }
+
+    .support-block {
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255,255,255,0.05);
+      font-size: 0.75rem;
+      color: #6e879a;
+    }
+    .support-block div:first-child {
+      font-weight: 600;
+      color: #ccf7da;
+      margin-bottom: 8px;
+    }
+
+    /* MAIN CONTENT */
+    .doc-main {
+      min-width: 0;
+    }
+    .doc-card {
+      background: var(--surface-glass);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      transition: var(--transition);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    }
+    .doc-header {
+      padding: 1.2rem 1.8rem;
+      border-bottom: 1px solid rgba(34,197,94,0.08);
+    }
+    .source-meta {
+      font-size: 0.75rem;
+      color: #6f947c;
+    }
+    .source-meta a {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+    .prose {
+      padding: 1.8rem;
+    }
+    .prose h1 {
+      font-size: 2rem;
+      font-weight: 800;
+      background: linear-gradient(140deg, #e6ffee, #b1ffcd);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      letter-spacing: -0.02em;
+      margin: 0 0 0.5rem 0;
+    }
+    .prose h2 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin: 1.8rem 0 0.8rem 0;
+      color: #d2f7e0;
+      border-left: 4px solid var(--accent);
+      padding-left: 1rem;
+    }
+    .prose h3 {
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin: 1.4rem 0 0.5rem;
+      color: #bef5d0;
+    }
+    .prose p {
+      margin: 0 0 1rem 0;
+      line-height: 1.65;
+      color: #cad9e3;
+    }
+    .prose a {
+      color: #86efac;
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+    }
+    .prose a:hover {
+      color: #bbf7d0;
+      text-decoration-thickness: 2px;
+    }
+    .prose code {
+      font-family: 'JetBrains Mono', monospace;
+      background: #071a10;
+      padding: 0.2rem 0.4rem;
+      border-radius: 8px;
+      font-size: 0.85em;
+      color: #c3f7d5;
+      border: 1px solid #1b422c;
+    }
+    .prose pre {
+      background: #030f09;
+      border-radius: 16px;
+      padding: 1rem;
+      overflow-x: auto;
+      margin: 1.2rem 0;
+      border: 1px solid #19442e;
+    }
+    .prose pre code {
+      background: none;
+      padding: 0;
+      border: none;
+      color: #d9f0e2;
+      font-size: 0.8rem;
+    }
+    .prose ul, .prose ol {
+      margin: 0.5rem 0 1rem 1.5rem;
+      color: #cbdde9;
+    }
+    .prose li {
+      margin: 0.3rem 0;
+    }
+    .prose blockquote {
+      border-left: 3px solid var(--accent);
+      background: rgba(34,197,94,0.05);
+      padding: 0.6rem 1rem;
+      border-radius: 12px;
+      margin: 1rem 0;
+      font-style: italic;
+    }
+    .prose img {
+      max-width: 100%;
+      border-radius: 14px;
+    }
+
+    /* responsive & beauty touches */
+    @media (max-width: 950px) {
+      .docs-wrapper {
+        grid-template-columns: 1fr;
+        gap: 24px;
+        padding: 0 20px;
+      }
+      .doc-sidebar {
+        position: relative;
+        top: 0;
+        width: 100%;
+        margin-bottom: 0;
+      }
+      .brand {
+        font-size: 1.6rem;
+      }
+      .doc-nav a {
+        padding: 0.7rem 0.8rem;
+      }
+    }
+    @media (max-width: 640px) {
+      body {
+        padding: 16px 0;
+      }
+      .docs-wrapper {
+        padding: 0 16px;
+      }
+      .prose {
+        padding: 1.2rem;
+      }
+      .doc-header {
+        padding: 1rem 1.2rem;
+      }
+      .prose h1 {
+        font-size: 1.65rem;
+      }
+      .prose h2 {
+        font-size: 1.3rem;
+      }
+      .install-code {
+        font-size: 0.65rem;
+        white-space: pre-wrap;
+      }
+      .gh-link {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+    @media (max-width: 480px) {
+      .prose pre {
+        font-size: 0.7rem;
+        padding: 0.8rem;
+      }
+      .toc-list a {
+        font-size: 0.7rem;
+      }
+    }
+    /* focus + animated */
+    button, a {
+      outline: none;
+    }
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+      border-radius: 6px;
+    }
+  </style>
+</head>
+<body>
+<div class="docs-wrapper">
+  <!-- SIDEBAR - elegant navigation -->
+  <aside class="doc-sidebar">
+    <div class="brand">⚡ ForgeZero</div>
+    <a class="gh-link" href="https://github.com/forgezero-cli/forgezero" target="_blank" rel="noopener noreferrer">
+      <span>⎇</span> GitHub · forgezero-cli/forgezero
+    </a>
+    <div class="install-block">
+      <strong>📦 Install</strong>
+      <div class="install-code">curl -sL https://forgezero.dev/install.sh | sh</div>
+      <div class="install-code">go install github.com/forgezero-cli/forgezero@latest</div>
+    </div>
+
+    <!-- docs list -->
+    <div class="doc-nav">
+      {{ range .Docs }}
+        <a href="/docs/{{ .Slug }}">{{ .Title }}</a>
+      {{ end }}
+    </div>
+
+    {{ if .TOC }}
+      <hr class="divider">
+      <div class="toc-section">
+        <div class="toc-title">📑 ON THIS PAGE</div>
+        <div class="toc-list" id="tableOfContents">
+          {{ range .TOC }}
+            <a href="#{{ .ID }}" style="--level: {{ .Level }};" data-toc-link="{{ .ID }}">{{ .Text }}</a>
+          {{ end }}
+        </div>
+      </div>
+    {{ end }}
+
+    <div class="support-block">
+      <div>💬 Contact & support</div>
+      <div>alexvostedev@proton.me</div>
+      <div style="font-size:0.7rem; margin-top:6px;">⚡️ bleeding-edge dev tool</div>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT AREA -->
+  <main class="doc-main">
+    <div class="doc-card">
+      <div class="doc-header">
+        <div class="source-meta">
+          📖 source: <a href="https://github.com/forgezero-cli/forgezero" target="_blank">github.com/forgezero-cli/forgezero</a>
+        </div>
+      </div>
+      <article class="prose prose-invert">
+        {{ .Content }}
+      </article>
+    </div>
+  </main>
+</div>
+
+<!-- smooth scroll + TOC active highlight (adaptive + beautiful interactive) -->
+<script>
+  (function() {
+    // smooth anchor scroll with offset (for sticky headers)
+    const allHashLinks = document.querySelectorAll('.toc-list a[href^="#"], .doc-nav a[href^="#"], .prose a[href^="#"]');
+    allHashLinks.forEach(link => {
+      link.addEventListener('click', function(e) {
+        const hash = this.getAttribute('href');
+        if (hash && hash !== '#') {
+          const targetId = hash.substring(1);
+          const targetElement = document.getElementById(targetId);
+          if (targetElement) {
+            e.preventDefault();
+            const offset = 80;
+            const elementPosition = targetElement.getBoundingClientRect().top + window.scrollY;
+            window.scrollTo({
+              top: elementPosition - offset,
+              behavior: 'smooth'
+            });
+            history.pushState(null, null, hash);
+          }
+        }
+      });
+    });
+
+    // highlight active TOC entry based on scroll position
+    const tocLinks = document.querySelectorAll('[data-toc-link]');
+    if (tocLinks.length > 0) {
+      const headings = Array.from(tocLinks).map(link => {
+        const id = link.getAttribute('href').substring(1);
+        return { id, element: document.getElementById(id), link };
+      }).filter(item => item.element);
+
+      function updateActiveToc() {
+        let currentActiveId = null;
+        const scrollPos = window.scrollY + 100; // offset for sticky header
+
+        for (let i = headings.length - 1; i >= 0; i--) {
+          const heading = headings[i];
+          if (heading.element.offsetTop <= scrollPos) {
+            currentActiveId = heading.id;
+            break;
+          }
+        }
+
+        tocLinks.forEach(link => {
+          link.classList.remove('active-toc');
+          const href = link.getAttribute('href');
+          if (href === `#${currentActiveId}`) {
+            link.classList.add('active-toc');
+          }
+        });
+      }
+
+      window.addEventListener('scroll', updateActiveToc);
+      window.addEventListener('resize', updateActiveToc);
+      updateActiveToc();
+    }
+  })();
+</script>
+</body>
+</html>
+{{ end }}

@@ -1,0 +1,27 @@
+{{ define "commentSection" }}
+<section class="rounded-3xl border border-slate-800 bg-slate-900/80 p-6">
+  <h2 class="text-2xl font-semibold text-white mb-4">Comments</h2>
+  {{ if .Comments }}
+  <div class="space-y-4 mb-8">
+    {{ range .Comments }}
+    <article class="rounded-2xl border border-slate-800 bg-slate-950/70 p-4">
+      <p class="text-sm text-slate-400">{{ .CreatedAt.Format "Jan 2, 2006 15:04" }} · {{ .AuthorName }}</p>
+      <p class="mt-2 text-slate-100">{{ .Content }}</p>
+    </article>
+    {{ end }}
+  </div>
+  {{ else }}
+  <p class="text-slate-400 mb-8">No comments yet. Share your thoughts.</p>
+  {{ end }}
+  <form action="/comment" method="post" class="grid gap-4">
+    <input type="hidden" name="page_slug" value="{{ .PageSlug }}">
+    <input type="hidden" name="return_to" value="{{ .ReturnTo }}">
+    <div class="grid gap-4 lg:grid-cols-2">
+      <input required name="author_name" placeholder="Name" class="rounded-2xl border border-slate-700 bg-slate-950/90 px-4 py-3 text-slate-100">
+      <input required name="author_email" type="email" placeholder="Email" class="rounded-2xl border border-slate-700 bg-slate-950/90 px-4 py-3 text-slate-100">
+    </div>
+    <textarea required name="content" rows="5" placeholder="Your comment" class="w-full rounded-3xl border border-slate-700 bg-slate-950/90 px-4 py-4 text-slate-100"></textarea>
+    <button type="submit" class="inline-flex items-center justify-center rounded-full bg-cyan-500 px-6 py-3 text-sm font-semibold text-slate-950">Submit comment</button>
+  </form>
+</section>
+{{ end }}

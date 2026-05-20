@@ -1,0 +1,80 @@
+{{ define "layout" }}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{{ .Title }}</title>
+  <meta name="description" content="ForgeZero NEXUS — fast, modern build tool for C/Assembly with package manager and cross-compilation.">
+  <meta property="og:title" content="ForgeZero NEXUS">
+  <meta property="og:description" content="Fast, modern build tool for C/Assembly with package manager and cross-compilation.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://example.com/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Crect width='100%25' height='100%25' fill='%230a0a0a'/%3E%3Ccircle cx='32' cy='32' r='18' fill='%2322c55e'/%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{--bg:#0a0a0a;--muted:#94a3b8;--accent:#22c55e;--card-border:#1e293b}
+    html,body{height:100%}
+    body{margin:0;background:var(--bg);color:var(--muted);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial}
+    a{color:inherit;text-decoration:none}
+    header{max-width:1200px;margin:20px auto;padding:0 18px;display:flex;justify-content:space-between;align-items:center}
+    .brand{font-weight:800;color:#e6ffee;letter-spacing:-0.02em}
+    .nav a{margin-left:16px;padding:8px 12px;border-radius:10px;border:1px solid transparent}
+    .nav a:hover{border-color:var(--card-border);background:rgba(34,197,94,0.04)}
+
+    main.container{max-width:1200px;margin:28px auto;padding:0 18px}
+    .hero{display:grid;grid-template-columns:1fr;gap:20px;padding:36px;border-radius:16px;background:linear-gradient(180deg,rgba(255,255,255,0.01),transparent);border:1px solid var(--card-border)}
+    .hero h1{margin:0;font-size:clamp(28px,5vw,48px);line-height:1;color:#eafff0;font-weight:800}
+    .hero p{margin:8px 0 0 0;color:var(--muted);max-width:64ch}
+    
+    .install{margin-top:14px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+    .code{font-family:JetBrains Mono,monospace;background:#0f1720;border:1px solid var(--card-border);padding:12px 14px;border-radius:10px;color:#cffee0;white-space:pre-wrap;word-break:break-word}
+    .copy{background:transparent;border:1px solid var(--card-border);color:var(--accent);padding:8px 10px;border-radius:8px;cursor:pointer}
+
+    footer{max-width:1200px;margin:40px auto 80px;padding:0 18px;color:#8899a6;font-size:14px}
+
+    @media(min-width:900px){.hero{grid-template-columns:1fr 420px}}
+    @media(max-width:900px){header .container{flex-direction:column;align-items:flex-start;gap:16px}.nav{width:100%;justify-content:flex-start}.install{flex-direction:column;align-items:flex-start}.hero{padding:28px}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">ForgeZero <span style="color:var(--accent);font-weight:700">NEXUS</span></div>
+    <nav class="nav"><a href="/docs/">Documentation</a><a href="https://github.com/forgezero-cli/forgezero" target="_blank" rel="noopener">GitHub</a></nav>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <h1>ForgeZero NEXUS — Minimal surface, Maximum throughput</h1>
+        <p>Ultra-fast local caching, deterministic builds for C and assembly, and seamless cross-compilation. Designed for teams and embedded systems.</p>
+        <div class="install">
+          <pre class="code">curl -sSfL https://get.forgezero.dev | sh</pre>
+          <button class="copy" onclick="navigator.clipboard.writeText('curl -sSfL https://get.forgezero.dev | sh')">Copy</button>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:center">
+        <div style="width:380px;padding:18px;border-radius:12px;border:1px solid var(--card-border);background:linear-gradient(180deg,rgba(255,255,255,0.01),transparent);">
+          <pre class="code">fz build --target linux/amd64
+fz pm add zlib
+fz run</pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    ForgeZero — © 2026 · <a href="https://github.com/forgezero-cli/forgezero">github.com/forgezero-cli/forgezero</a>
+  </footer>
+
+  <script>
+    document.querySelectorAll('.copy').forEach(btn=>btn.addEventListener('click',()=>{btn.textContent='Copied';setTimeout(()=>btn.textContent='Copy',1200)}))
+  </script>
+</body>
+</html>
+{{ end }}

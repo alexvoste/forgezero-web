@@ -1,0 +1,9 @@
+forgezero-site
+
+*.db
+comments.db
+
+.env
+
+/vendor/
+

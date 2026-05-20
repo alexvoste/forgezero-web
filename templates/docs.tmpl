@@ -1,0 +1,22 @@
+{{ define "content" }}
+<div class="grid gap-8 lg:grid-cols-[280px_1fr]">
+  <aside class="rounded-3xl border border-slate-800 bg-slate-900/80 p-6">
+    <h2 class="text-xl font-semibold text-white mb-4">Documentation</h2>
+    <nav class="space-y-2">
+      {{ range .Nav }}
+      <a href="{{ .URL }}" class="block rounded-2xl px-3 py-2 text-sm {{ if eq .URL .ActiveURL }}text-cyan-300 bg-cyan-500/10{{ else }}text-slate-300 hover:bg-slate-800{{ end }}" style="margin-left:calc(0.75rem * {{ .Depth }})">{{ .Title }}</a>
+      {{ end }}
+    </nav>
+  </aside>
+  <section class="space-y-8">
+    <article class="prose max-w-none text-slate-100">
+      <h1 class="text-3xl font-semibold">{{ .PageTitle }}</h1>
+      <div>{{ .PageHtml }}</div>
+    </article>
+    {{ template "commentSection" . }}
+  </section>
+</div>
+{{ end }}
+{{ define "docs" }}
+{{ template "base" . }}
+{{ end }}

@@ -1,0 +1,21 @@
+<svg width="900" height="520" viewBox="0 0 900 520" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="900" height="520" fill="#040815"/>
+<circle cx="470" cy="260" r="220" fill="url(#paint0)" opacity="0.2"/>
+<path d="M320 410C320 410 300 360 310 320C320 280 360 260 400 260C440 260 470 290 480 330C490 370 470 400 470 400L320 410Z" fill="#0f172a" stroke="#22d3ee" stroke-width="6"/>
+<path d="M450 430C450 430 520 390 540 320C560 250 520 200 460 190C400 180 360 210 350 250C340 290 360 340 400 360C440 380 450 430 450 430Z" fill="#14b8a6" opacity="0.16"/>
+<path d="M320 410C320 410 310 360 325 320C340 280 380 250 430 250C480 250 520 300 530 350C540 400 520 420 520 420H320Z" fill="#111827"/>
+<path d="M450 430C520 390 560 320 540 260C520 200 480 190 450 190C420 190 390 210 380 250C370 290 380 330 410 360C440 390 450 430 450 430Z" fill="#0f172a" stroke="#22d3ee" stroke-width="5"/>
+<ellipse cx="362" cy="287" rx="88" ry="78" fill="#0d0f13" stroke="#38bdf8" stroke-width="4"/>
+<path d="M280 300C280 300 260 280 250 250C245 240 255 225 270 225C285 225 300 240 305 255C310 270 290 295 280 300Z" fill="#f8fafc"/>
+<path d="M400 255C400 255 420 235 440 240C455 244 458 255 450 266C442 277 425 280 410 276C395 272 400 255 400 255Z" fill="#f8fafc"/>
+<path d="M340 355L440 335" stroke="#38bdf8" stroke-width="12" stroke-linecap="round"/>
+<path d="M340 370L460 350" stroke="#e2e8f0" stroke-width="24" stroke-linecap="round" opacity="0.8"/>
+<path d="M320 190L348 150L411 172" stroke="#67e8f9" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M430 150L470 130L510 152" stroke="#38bdf8" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+<defs>
+<radialGradient id="paint0" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(470 260) rotate(90) scale(220)">
+<stop stop-color="#22d3ee"/>
+<stop offset="1" stop-color="#0f172a" stop-opacity="0"/>
+</radialGradient>
+</defs>
+</svg>

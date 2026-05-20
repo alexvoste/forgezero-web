@@ -1,0 +1,28 @@
+{{ define "base" }}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ .Title }}</title>
+<link rel="stylesheet" href="/static/tailwind.css">
+</head>
+<body class="bg-[#050814] text-slate-100">
+<div class="min-h-screen bg-[radial-gradient(circle_at_top,_rgba(8,145,178,0.15),transparent_40%),radial-gradient(circle_at_bottom_right,_rgba(112,38,255,0.12),transparent_30%)]">
+<header class="border-b border-slate-800/80 py-6">
+<div class="container mx-auto flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between px-6">
+<a href="/" class="text-xl font-semibold text-cyan-300">ForgeZero</a>
+<nav class="flex flex-wrap items-center gap-4 text-sm text-slate-300">
+<a href="/" class="nav-link {{ if eq .Active "home" }}active{{ end }}">Home</a>
+<a href="/docs" class="nav-link {{ if eq .Active "docs" }}active{{ end }}">Docs</a>
+<a href="/blog" class="nav-link {{ if eq .Active "blog" }}active{{ end }}">Blog</a>
+</nav>
+</div>
+</header>
+<main class="container mx-auto px-6 py-10">
+{{ block "content" . }}{{ end }}
+</main>
+</div>
+</body>
+</html>
+{{ end }}

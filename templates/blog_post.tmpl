@@ -1,0 +1,16 @@
+{{ define "content" }}
+<div class="space-y-8">
+  <section class="space-y-4">
+    <p class="text-cyan-300 uppercase tracking-[0.35em] text-sm">Blog</p>
+    <h1 class="text-4xl font-semibold text-white">{{ .PostTitle }}</h1>
+    <p class="text-slate-400">{{ .PostDate.Format "January 2, 2006" }}</p>
+  </section>
+  <article class="prose max-w-none text-slate-100">
+    <div>{{ .PostHtml }}</div>
+  </article>
+  {{ template "commentSection" . }}
+</div>
+{{ end }}
+{{ define "blogPost" }}
+{{ template "base" . }}
+{{ end }}

@@ -1,0 +1,175 @@
+{{ define "index" }}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{{ .Title }}</title>
+  <meta name="description" content="ForgeZero NEXUS documentation with modern dark UI and clean developer experience.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      color: #cbd5e1;
+      background: #09090b;
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-smooth: always;
+      text-rendering: optimizeLegibility;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; }
+    body { background: #09090b; color: #cbd5e1; }
+    a { color: #84cc16; text-decoration: none; }
+    a:hover { color: #d9f99d; text-decoration: underline; }
+
+  @media
+ (max-width: 1024px) {
+      .page {
+        grid-template-columns: 1fr; /* Одна колонка на мобиле */
+        padding: 16px;
+        gap: 24px;
+      }
+      .sidebar {
+        position: relative; /* Сайдбар больше не "липнет" и не мешает скроллу на мобиле */
+        top: 0;
+        width: 100%;
+      }
+      .hero h1 {
+        font-size: 2.5rem; /* Уменьшаем заголовок, чтобы не вылезал */
+      }
+    }
+
+    /* Добавим красоты для твоего MD-контента (который внутри .prose) */
+    .prose {
+      line-height: 1.8;
+      font-size: 1.1rem;
+    }
+    .prose h2 { color: #f8fafc; margin-top: 2.5rem; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 0.5rem; }
+    .prose p { margin-bottom: 1.5rem; }
+    .prose code { font-family: 'JetBrains Mono'; background: rgba(255,255,255,0.05); padding: 0.2rem 0.4rem; border-radius: 6px; font-size: 0.9em; }
+    .prose pre { background: #0f1720; border: 1px solid #111827; padding: 20px; border-radius: 20px; overflow-x: auto; margin: 1.5rem 0; }
+
+    .page { display: grid; grid-template-columns: minmax(260px, 320px) minmax(0, 1fr); gap: 32px; max-width: 1440px; margin: 0 auto; padding: 32px 24px 48px; }
+    .sidebar { position: sticky; top: 32px; align-self: start; background: #0f1720; border: 1px solid #111827; border-radius: 28px; padding: 28px 24px; box-shadow: 0 30px 80px rgba(0,0,0,0.35); }
+    .brand { font-size: 1rem; letter-spacing: 0.26em; text-transform: uppercase; font-weight: 800; color: #f8fafc; margin-bottom: 1.75rem; }
+    .brand .accent { color: #22c55e; }
+    .sidebar-note { color: #94a3b8; font-size: 0.95rem; line-height: 1.8; margin-bottom: 1.75rem; }
+    .sidebar-nav { display: grid; gap: 12px; }
+    .sidebar-nav a { display: block; padding: 14px 16px; border-left: 3px solid transparent; border-radius: 16px; color: #94a3b8; transition: all 0.18s ease; }
+    .sidebar-nav a:hover { color: #f8fafc; border-left-color: #22c55e; background: rgba(34,197,94,0.08); }
+    .sidebar-nav a.active { color: #f8fafc; border-left-color: #22c55e; background: rgba(34,197,94,0.08); }
+    .sidebar-footer { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid rgba(148,163,184,0.12); color: #94a3b8; font-size: 0.95rem; line-height: 1.75; }
+    .sidebar-footer strong { color: #f8fafc; }
+    .sidebar-footer a { color: #94a3b8; }
+    .sidebar-footer a:hover { color: #22c55e; }
+
+     .prose 
+{
+      line-height: 1.8;
+      font-size: 1.1rem;
+    }
+    .prose h2 { color: #f8fafc; margin-top: 2.5rem; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 0.5rem; }
+    .prose p { margin-bottom: 1.5rem; }
+    .prose code { font-family: 'JetBrains Mono'; background: rgba(255,255,255,0.05); padding: 0.2rem 0.4rem; border-radius: 6px; font-size: 0.9em; }
+    .prose pre { background: #0f1720; border: 1px solid #111827; padding: 20px; border-radius: 20px; overflow-x: auto; margin: 1.5rem 0; }
+
+    .content { display: flex; flex-direction: column; gap: 28px; width: 100%; }
+    .hero { border-radius: 28px; background: linear-gradient(180deg, rgba(22,163,74,0.08), rgba(15,23,32,0.9)); border: 1px solid #111827; padding: 36px; box-shadow: inset 0 0 0 1px rgba(255,255,255,0.02), 0 30px 80px rgba(0,0,0,0.24); }
+    .hero h1 { margin: 0; font-size: clamp(2.5rem, 5vw, 4.4rem); line-height: 1.02; color: #f8fafc; letter-spacing: -0.04em; }
+    .hero p { margin: 1.4rem 0 0; max-width: 72ch; color: #cbd5e1; font-size: 1.06rem; line-height: 1.85; }
+    .hero-cta { display: inline-flex; align-items: center; gap: 12px; margin-top: 24px; padding: 14px 22px; border-radius: 999px; background: rgba(34,197,94,0.14); color: #22c55e; border: 1px solid rgba(34,197,94,0.22); font-weight: 700; width: fit-content; }
+    .hero-code { margin-top: 32px; padding: 22px; background: #0f1720; border: 1px solid #111827; border-radius: 24px; color: #dbeafe; font-family: JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; font-size: 0.95rem; line-height: 1.75; overflow-x: auto; }
+
+    .prose { max-width: 72rem; margin: 0; color: #cbd5e1; }
+    .prose h1, .prose h2, .prose h3, .prose h4, .prose h5, .prose h6 { color: #f8fafc; scroll-margin-top: 100px; }
+    .prose h1 { font-size: 2.5rem; margin-top: 3rem; margin-bottom: 1rem; }
+    .prose h2 { font-size: 2rem; margin-top: 2.75rem; margin-bottom: 0.9rem; }
+    .prose h3 { font-size: 1.5rem; margin-top: 2.5rem; margin-bottom: 0.75rem; }
+    .prose p { margin: 1.2rem 0; line-height: 1.85; color: #cbd5e1; }
+    .prose a { color: #84cc16; text-decoration: none; border-bottom: 1px solid rgba(132,204,22,0.24); transition: color 0.18s ease, border-color 0.18s ease; }
+    .prose a:hover { color: #d9f99d; border-bottom-color: rgba(217,249,157,0.48); }
+    .prose strong { color: #f8fafc; }
+    .prose em { color: #cbd5e1; }
+    .prose ul, .prose ol { margin: 1rem 0 1.2rem 1.5rem; padding: 0; }
+    .prose li { margin: 0.6rem 0; }
+    .prose blockquote { margin: 1.8rem 0; padding: 1.15rem 1.35rem; border-left: 4px solid rgba(34,197,94,0.6); background: rgba(255,255,255,0.03); color: #cbd5e1; }
+    .prose table { width: 100%; border-collapse: collapse; margin: 1.8rem 0; font-size: 0.98rem; }
+    .prose th, .prose td { padding: 0.95rem 1rem; text-align: left; border: 1px solid rgba(148,163,184,0.14); }
+    .prose th { background: rgba(255,255,255,0.03); color: #f8fafc; }
+    .prose pre { margin: 1.8rem 0; padding: 1.2rem 1.3rem; border-radius: 1rem; background: #18181b; border: 1px solid #27272a; overflow: auto; font-family: JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; font-size: 0.95rem; line-height: 1.75; }
+    .prose code { background: #18181b; color: #f8fafc; padding: 0.28rem 0.48rem; border-radius: 0.65rem; border: 1px solid #27272a; font-family: JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; }
+    .prose img { border-radius: 1rem; max-width: 100%; }
+    .prose figure { margin: 2rem 0; }
+    .prose figcaption { color: #94a3b8; font-size: 0.95rem; margin-top: 0.65rem; }
+
+    .footer { padding: 26px 0 0; color: #94a3b8; font-size: 0.95rem; letter-spacing: 0.02em; }
+    .footer a { color: #94a3b8; text-decoration: none; }
+    .footer a:hover { color: #22c55e; }
+
+    @media (max-width: 1120px) {
+      .page { grid-template-columns: 1fr; padding: 24px 18px 36px; }
+      .sidebar { position: relative; top: auto; width: 100%; }
+    }
+
+    @media (max-width: 860px) {
+      .hero { padding: 28px 22px; }
+      .sidebar { padding: 22px 20px; border-radius: 24px; }
+      .sidebar-nav a { padding: 12px 14px; }
+      .hero-code { font-size: 0.92rem; }
+    }
+
+    @media (max-width: 720px) {
+      .page { gap: 22px; padding: 20px 14px 32px; }
+      .hero { padding: 24px; }
+      .hero-code { padding: 18px; }
+      .sidebar { border-radius: 24px; padding: 20px; }
+      .content { gap: 22px; }
+    }
+  </style>
+</head>
+
+<body class="bg-zinc-950 text-zinc-300">
+  <div class="page">
+    <aside class="sidebar">
+      <div class="brand">ForgeZero <span class="accent">NEXUS</span></div>
+      <div class="sidebar-note">Modern documentation for a modern build workflow. Fast, secure, and built for assembly + C teams.</div>
+      <nav class="sidebar-nav">
+        {{ range $index, $item := .TOC }}
+          <a href="#{{ $item.ID }}" class="{{ if eq $index 0 }}active{{ end }}">{{ $item.Text }}</a>
+        {{ end }}
+      </nav>
+      <div class="sidebar-footer">
+        ForgeZero NEXUS by <strong>Alex Voste</strong><br>
+        <a href="mailto:alexvostedev@proton.me">alexvostedev@proton.me</a>
+      </div>
+    </aside>
+
+    <main class="content">
+      <section class="hero">
+        <h1>ForgeZero NEXUS</h1>
+        <p>Premium documentation for the ForgeZero NEXUS platform — performance-first tooling for assembly, C, and cross-platform systems development.</p>
+        <div class="hero-cta">Designed for high-security, high-speed workflows.</div>
+        <div class="hero-code">curl -sSfL https://get.forgezero.dev | sh</div>
+      </section>
+
+      <section class="docs-body bg-[#111827]/30 border border-[#1e293b] p-8 md:p-12 rounded-[28px] shadow-2xl">
+        <article class="prose prose-invert prose-green max-w-none 
+                        prose-headings:text-slate-50 prose-headings:font-bold
+                        prose-code:text-green-400 prose-pre:bg-zinc-900/50">
+            {{ .Content }}
+        </article>
+      </section>
+
+      <div class="sidebar-footer" style="text-align: center; margin-top: 2rem;">
+        ForgeZero NEXUS by Alex Voste • <a href="mailto:alexvostedev@proton.me">alexvostedev@proton.me</a>
+      </div>
+    </main>
+  </div>
+</body>
+
+
+</html>
+{{ end }}
